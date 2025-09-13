@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to My Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    header { background: #222; color: #ffffffea; padding: 1rem 2rem; text-align: center; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 1.5rem; margin-top: .5rem; }
+    nav a { color: #fff; text-decoration: none; font-weight: bold; transition: 0.3s; cursor: pointer; }
+    nav a:hover { color: #f39c12; }
+    section { padding: 3rem 2rem; max-width: 1000px; margin: auto; display: none; }
+    section.active { display: block; }
+    h2 { margin-bottom: 1rem; color: #222; border-bottom: 2px solid #f39c12; display: inline-block; padding-bottom: .3rem; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+    .project-card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; transition: 0.3s; background: #fafafa; }
+    .project-card:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.1); transform: translateY(-5px); }
+    footer { background: #222; color: #fff; text-align: center; padding: 1rem; margin-top: 2rem; }
+    .contact a { color: #f39c12; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Portfolio</h1>
+    <nav>
+      <ul>
+        <li><a onclick="showTab('home')">Home</a></li>
+        <li><a onclick="showTab('about')">About</a></li>
+        <li><a onclick="showTab('projects')">Projects</a></li>
+        <li><a onclick="showTab('contact')">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+<section id="home" class="active">
+  <h2>Welcome!</h2>
+  <p>Hello! I'm Soham Chavan</p>
+  
+  <h3>What I Do</h3>
+  <ul>
+    <li>Front-end Development (React, HTML, CSS, JavaScript)</li>
+    <li>Back-end Development (Node.js, Express)</li>
+    <li>Responsive & Accessible Web Design</li>
+    <li>Problem Solving & Learning New Technologies</li>
+  </ul>
+
+</section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm a passionate developer who loves building clean and user-friendly web applications. I enjoy solving problems and learning new technologies.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Project One</h3>
+        <p>Quickart</p>
+      </div>
+      <div class="project-card">
+        <h3>Project Two</h3>
+        <p>Portfolio</p>
+      </div>
+      <div class="project-card">
+        <h3>Project Three</h3>
+        <p>Ecopen</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:soham.chavan23@pcu.edu.in">soham.chavan23@pcu.edu.in</a></p>
+    <p>LinkedIn:<a href="https://www.linkedin.com/in/soham-chavan-12b9ba28a" target="_blank" ><linkedin class="soham-chavan">linkedin link</linkedin></a>
+</p>
+    <p>GitHub: <a href="https://github.com/sohamc072"target="_blank><github class="sohamc072"></github>gitlink</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Soham Chavan| All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      history.pushState({ tab: tabId }, "", "#" + tabId);
+    }
+    window.addEventListener("popstate", function(e) {
+      if (e.state && e.state.tab) {
+        document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+        document.getElementById(e.state.tab).classList.add("active");
+      }
+    });
+    window.addEventListener("load", () => {
+      const hash = window.location.hash.substring(1);
+      if (hash) showTab(hash);
+      else showTab("home");
+    });
+  </script>
+</body>
+</html>
